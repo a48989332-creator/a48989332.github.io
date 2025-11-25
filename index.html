@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Ti</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffe6ec;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    #heart {
+      width: 150px;
+      height: 150px;
+      background: red;
+      position: relative;
+      transform: rotate(-45deg);
+      cursor: pointer;
+      animation: latir 1s infinite;
+    }
+
+    #heart::before,
+    #heart::after {
+      content: "";
+      width: 150px;
+      height: 150px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    #heart::before {
+      top: -75px;
+      left: 0;
+    }
+
+    #heart::after {
+      left: 75px;
+      top: 0;
+    }
+
+    @keyframes latir {
+      0% { transform: scale(1) rotate(-45deg); }
+      50% { transform: scale(1.1) rotate(-45deg); }
+      100% { transform: scale(1) rotate(-45deg); }
+    }
+
+    #texto {
+      margin-top: 30px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #d10043;
+      max-width: 80%;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="heart"></div>
+  <p id="texto">Toca el corazón ❤️</p>
+
+  <script>
+    const frases = [
+      "Eres un buen amigo",
+      "Me encanta hacer llamadas contigo",
+      "Eres muy pro",
+      "Te quiero mucho",
+      "Me caes super bien",
+      "Eres muy buena persona",
+      "Me gusta tu voz",
+      "Eres pro, pero no tanto como yo",
+      "Espero que te guste"
+    ];
+
+    const heart = document.getElementById("heart");
+    const texto = document.getElementById("texto");
+
+    heart.addEventListener("click", () => {
+      const random = frases[Math.floor(Math.random() * frases.length)];
+      texto.textContent = random;
+    });
+  </script>
+</body>
+</html>
